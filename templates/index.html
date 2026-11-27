@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC System Monitor</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>PC SYSTEM MONITOR</h1>
+    <span id="status">CONNECTING</span>
+</header>
+<main>
+    <p class="subtitle">Real-time system performance dashboard</p>
+    <div class="grid">
+        <article>
+            <h2>CPU Usage</h2>
+            <strong id="cpu">0%</strong>
+            <div class="track"><div id="cpu-bar"></div></div>
+            <p id="cores"></p>
+        </article>
+        <article>
+            <h2>RAM Usage</h2>
+            <strong id="ram">0%</strong>
+            <div class="track"><div id="ram-bar"></div></div>
+            <p id="memory"></p>
+        </article>
+        <article>
+            <h2>Disk Usage</h2>
+            <strong id="disk">0%</strong>
+            <div class="track"><div id="disk-bar"></div></div>
+            <p id="storage"></p>
+        </article>
+    </div>
+    <article class="chart">
+        <h2>CPU Performance History</h2>
+        <canvas id="graph" width="1000" height="250"></canvas>
+    </article>
+    <article>
+        <h2>System Information</h2>
+        <div id="system">Loading...</div>
+    </article>
+</main>
+<footer>PC System Monitor | Open Source Project | v1.0.0</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
