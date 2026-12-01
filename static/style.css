@@ -30,3 +30,9 @@ footer{text-align:center;padding:20px;color:#64748b}
 h1{font-size:15px}
 main{padding:15px}
 }
+
+.chart-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+.chart-heading h2 { margin: 0; color: #e2e8f0; }
+.chart-heading p { margin: .5rem 0 1rem; color: #94a3b8; font-size: .85rem; }
+button { background: #193450; color: #e2f3ff; border: 1px solid #41617e; border-radius: .5rem; padding: .65rem 1rem; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
