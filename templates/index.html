@@ -9,7 +9,7 @@
 <body>
 <header>
     <h1>PC SYSTEM MONITOR</h1>
-    <span id="status">CONNECTING</span>
+    <span id="status" role="status">CONNECTING</span>
 </header>
 <main>
     <p class="subtitle">Real-time system performance dashboard</p>
@@ -34,8 +34,9 @@
         </article>
     </div>
     <article class="chart">
-        <h2>CPU Performance History</h2>
-        <canvas id="graph" width="1000" height="250"></canvas>
+        <div class="chart-heading"><div><h2>CPU performance history</h2><p id="sample-count">Waiting for the first sample</p></div>
+        <button type="button" id="toggle" aria-pressed="false">Pause sampling</button></div>
+        <canvas id="graph" width="1000" height="250" role="img" aria-label="CPU usage across the last 60 samples"></canvas>
     </article>
     <article>
         <h2>System Information</h2>

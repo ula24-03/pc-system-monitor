@@ -1,4 +1,7 @@
 const history = [];
+let paused = false;
+let pending = false;
+let timer;
 const el = id => document.getElementById(id);
 
 function drawGraph(){
@@ -33,10 +36,13 @@ function drawGraph(){
 }
 
 async function update(){
+    if (paused || pending) return;
+    pending = true;
     try{
         const response = await fetch("/api/stats");
         if(!response.ok) throw new Error("API error");
         const d = await response.json();
+        if (paused) return;
 
         ["cpu","ram","disk"].forEach(key=>{
             el(key).textContent=d[key]+"%";
@@ -44,18 +50,29 @@ async function update(){
         });
 
         el("cores").textContent=d.cores+" logical processors";
-        el("memory").textContent=d.ram_used+" / "+d.ram_total+" GB";
-        el("storage").textContent=d.disk_free+" GB available";
+        el("memory").textContent=d.ram_used+" / "+d.ram_total+" GiB";
+        el("storage").textContent=d.disk_free+" GiB available";
         el("system").textContent=
             d.os+" | "+d.architecture+" | Python "+d.python;
         el("status").textContent="LIVE";
 
         history.push(d.cpu);
         if(history.length>60) history.shift();
+        el("sample-count").textContent = `${history.length} / 60 samples · 2 s interval`;
         drawGraph();
-    }catch(error){
-        el("status").textContent="OFFLINE";
+    } catch {
+        if (!paused) el("status").textContent = "OFFLINE";
+    } finally {
+        pending = false;
+        if (!paused) timer = setTimeout(update, 2000);
     }
 }
+el("toggle").addEventListener("click", () => {
+    paused = !paused;
+    clearTimeout(timer);
+    el("toggle").setAttribute("aria-pressed", String(paused));
+    el("toggle").textContent = paused ? "Resume sampling" : "Pause sampling";
+    el("status").textContent = paused ? "PAUSED" : "CONNECTING";
+    if (!paused) update();
+});
 update();
-setInterval(update,2000);
